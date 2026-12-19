@@ -31,10 +31,11 @@
     "test": "npm run build && node --test",
     "smoke": "npm run build && bash scripts/smoke.sh",
     "version:smoke": "bash scripts/version-smoke.sh",
-    "package:smoke": "npm run build && npm pack --dry-run",
+    "package:smoke": "npm run build && npm pack --dry-run --ignore-scripts",
+    "package:smoke:test": "bash scripts/package-smoke.test.sh",
     "release:workflow:test": "bash scripts/publish-release.test.sh",
     "release:dry-run": "GITHUB_REF_NAME=v0.0.0-test RELEASE_DRY_RUN=1 bash scripts/publish-release.sh",
-    "release:check": "npm run check && npm test && npm run build && npm run smoke && npm run package:smoke && npm run version:smoke",
+    "release:check": "npm run check && npm test && npm run build && npm run smoke && npm run package:smoke:test && npm run version:smoke",
     "prepack": "npm run build"
   },
   "keywords": [
